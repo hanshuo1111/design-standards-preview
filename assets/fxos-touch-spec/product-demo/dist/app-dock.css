@@ -1,0 +1,115 @@
+#screen [data-dock-rail] {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: calc(100% - 340px);
+  touch-action: manipulation;
+}
+.fx-dock-track {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.fx-dock-track:focus-within { scrollbar-width: thin; }
+.fx-dock-track::-webkit-scrollbar { display: none; }
+.fx-dock-track > * { flex-shrink: 0; }
+#screen [data-dock-custom] {
+  width: 100px;
+  height: 80px;
+  display: grid;
+  gap: 4px;
+  grid-template-rows: 32px auto;
+  align-content: center;
+  justify-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 4px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+}
+[data-dock-custom] img { width: 32px; height: 32px; object-fit: contain; }
+[data-dock-custom] p { margin: 0; font-size: 16px; line-height: 24px; white-space: nowrap; }
+#overlay[data-screen="apps"] .fx-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 100px);
+  gap: 40px 64px;
+}
+#overlay [data-dock-app][hidden], #overlay .fx-dock-empty[hidden] { display: none; }
+.fx-dock-empty { grid-column: 1 / -1; color: var(--text-secondary); font-size: 18px; margin-top: 36px; }
+.fx-dock-hint {
+  position: absolute;
+  inset: auto 24px 10px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+[data-dock-app], #stage:has(#overlay[data-screen="apps"]) [data-dock-pin] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+[data-dock-app] { touch-action: none; cursor: grab; }
+#stage:has(#overlay[data-screen="apps"]) [data-dock-pin] { touch-action: none; cursor: grab; }
+[data-dock-dragging] { opacity: .42; }
+#screen [data-dock-footer].fx-dock-target, #overlay [role="dialog"].fx-dock-target {
+  outline: 2px solid #ffd702;
+  outline-offset: -3px;
+}
+.fx-dock-ghost {
+  position: fixed;
+  z-index: 10000;
+  transform: translate(-50%, -70%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #ffd702;
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: 0 4px 16px #0006;
+  pointer-events: none;
+  font-size: 13px;
+}
+.fx-dock-ghost img { width: 24px; height: 24px; object-fit: contain; }
+#screen .fx-dock-track [data-dock-pin]:focus-visible { outline-offset: -3px; }
+
+#screen [data-dock-rail]:has(> [data-dock-divider]) { gap: 12px; }
+#screen [data-dock-rail] > [data-dock-divider] {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 64px;
+  background-color: #5e5e5e;
+  pointer-events: none;
+}
+#screen [data-dock-rail] > [data-dock-divider] > * { display: none; }
+:root[data-theme="light"] #screen [data-dock-rail] > [data-dock-divider] {
+  background-color: #c8c8c8;
+  opacity: 1;
+}
+
+/* Make the tile, not its image or text, the gesture hit target. */
+:is([data-dock-app], [data-dock-app] *,
+    #stage:has(#overlay[data-screen="apps"]) [data-dock-pin],
+    #stage:has(#overlay[data-screen="apps"]) [data-dock-pin] *) {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-dock-app] *, #stage:has(#overlay[data-screen="apps"]) [data-dock-pin] * {
+  pointer-events: none;
+}
+#screen [data-dock-no-route] p { color: var(--bottom-disabled-ink) !important; }
+#screen [data-dock-no-route] img { opacity: calc(.26 / .9); }
+#screen [data-dock-no-pins] > :is(.fx-dock-track, [data-dock-divider]) { display: none; }

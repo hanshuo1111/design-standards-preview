@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Production Statistics">
+<g id="vector">
+<path d="M8 16C9.10457 16 10 16.8954 10 18V28C10 29.1046 9.10457 30 8 30H4C2.89543 30 2 29.1046 2 28V18C2 16.8954 2.89543 16 4 16H8ZM4 28H8V18H4V28Z" fill-rule="evenodd" clip-rule="evenodd" fill="white" fill-opacity="0.9"/>
+<path d="M18 2C19.1046 2 20 2.89543 20 4V28C20 29.1046 19.1046 30 18 30H14C12.8954 30 12 29.1046 12 28V4C12 2.89543 12.8954 2 14 2H18ZM14 28H18V4H14V28Z" fill-rule="evenodd" clip-rule="evenodd" fill="white" fill-opacity="0.9"/>
+<path d="M28 8C29.1046 8 30 8.89543 30 10V28C30 29.1046 29.1046 30 28 30H24C22.8954 30 22 29.1046 22 28V10C22 8.89543 22.8954 8 24 8H28ZM24 28H28V10H24V28Z" fill-rule="evenodd" clip-rule="evenodd" fill="white" fill-opacity="0.9"/>
+</g>
+</g>
+</svg>

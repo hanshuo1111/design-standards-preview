@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'self'">
+  <meta name="fx-os-version" content="ipad-2360-warm-machine-view">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.ico?v=fx-ims-full" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="assets/fx-ims-full-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/fx-ims-full-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=fx-ims-full" sizes="180x180">
+  <link rel="manifest" href="manifest.webmanifest?v=full-fx-ims">
+  <meta name="description" content="FX OS 深浅主题机床操作界面交互预览">
+  <title>FX OS · 交互预览</title>
+  <link rel="stylesheet" href="figma.css?v=device-gauges">
+  <link rel="stylesheet" href="app.css?v=search-clear">
+  <link rel="stylesheet" href="mobile.css?v=ipad-figma-layout-app-gap">
+  <link rel="stylesheet" href="machine-preview.css?v=model-transition">
+  <link rel="stylesheet" href="tool-library.css?v=ipad-figma-layout">
+  <link rel="stylesheet" href="themes.css?v=ipad-figma-layout-light-shadow">
+  <link rel="stylesheet" href="ui-size.css?v=content-height">
+  <link rel="stylesheet" href="app-dock.css?v=tms-hold">
+</head>
+<body>
+  <main id="stage" aria-label="FX OS 操作界面">
+    <div id="screen"></div>
+    <div id="overlay"></div>
+  </main>
+  <div id="feedback" role="status" hidden></div>
+  <section id="local-preview-help" aria-labelledby="local-preview-title" hidden>
+    <h1 id="local-preview-title">启动 FX OS 本地预览</h1>
+    <p>请先解压交接包，然后从解压目录启动预览。</p>
+    <ul>
+      <li>macOS 双击 <code>start-preview.command</code>。</li>
+      <li>Windows 双击 <code>start-preview.cmd</code>。</li>
+    </ul>
+    <p>启动脚本使用 Python 3，并会自动打开浏览器。命令行启动方式见包内的 <code>README.md</code>。</p>
+  </section>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelector('#stage').hidden = true;
+      document.querySelector('#local-preview-help').hidden = false;
+    } else {
+      const app = document.createElement('script');
+      app.type = 'module';
+      app.src = './app.js?v=warm-machine-view';
+      document.head.append(app);
+    }
+  </script>
+</body>
+</html>

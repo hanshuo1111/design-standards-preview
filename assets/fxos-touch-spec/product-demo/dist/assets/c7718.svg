@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Start Time">
+<g id="vector">
+<path d="M10.5 6C10.9142 6 11.25 6.33579 11.25 6.75V12.75H17.25C17.6642 12.75 18 13.0858 18 13.5C18 13.9142 17.6642 14.25 17.25 14.25H11.25C10.4216 14.25 9.75 13.5784 9.75 12.75V6.75C9.75 6.33579 10.0858 6 10.5 6Z" fill-rule="evenodd" clip-rule="evenodd" fill="white" fill-opacity="0.9"/>
+<path d="M12 1.5C17.799 1.5 22.5 6.20101 22.5 12C22.5 17.799 17.799 22.5 12 22.5C6.20101 22.5 1.5 17.799 1.5 12C1.5 6.20101 6.20101 1.5 12 1.5ZM12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3Z" fill-rule="evenodd" clip-rule="evenodd" fill="white" fill-opacity="0.9"/>
+</g>
+</g>
+</svg>

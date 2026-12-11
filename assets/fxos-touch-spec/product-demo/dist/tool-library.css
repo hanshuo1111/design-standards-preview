@@ -1,0 +1,59 @@
+[data-tool-pocket-panel] {
+  display: grid;
+  place-items: end center;
+}
+[data-tool-pocket-details][data-pocket-chosen] { height: 736px; }
+[data-tool-pocket-panel] > [data-name="Tool Layout"] {
+  position: relative;
+  inset: auto;
+  width: min(779px, 100%);
+  height: auto;
+  aspect-ratio: 779 / 692;
+  container-type: inline-size;
+}
+.tool-pocket-diagram { width: 100%; height: auto; }
+[data-pocket] {
+  position: absolute;
+  translate: -50% -50%;
+  width: 6cqw;
+  height: 6cqw;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+[data-pocket]:hover { box-shadow: 0 0 0 1px var(--text-secondary); }
+[data-pocket][aria-pressed="true"] { box-shadow: 0 0 0 2px #ffd702; }
+.tool-pocket-placeholder {
+  position: absolute;
+  top: 104px;
+  inset-inline: 0;
+  text-align: center;
+  color: var(--text-placeholder);
+}
+.tool-pocket-detail { margin: 64px 24px 0; white-space: normal; }
+.tool-pocket-summary { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; }
+.tool-pocket-summary img { flex: 0 0 108px; border-radius: 4px; }
+.tool-pocket-identity h3 { margin: 0 0 8px; font-size: 28px; line-height: 36px; font-weight: 400; }
+.tool-pocket-identity p, .tool-pocket-note, .tool-pocket-detail dt { color: #afafaf; }
+.tool-pocket-detail dl { margin: 0; }
+.tool-pocket-detail dl > div { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 16px; }
+.tool-pocket-detail dd { margin: 0; font-weight: 500; text-align: right; }
+.tool-pocket-note { margin: 24px 0 0; font-size: 16px; line-height: 24px; }
+.tool-pocket-action[aria-disabled="false"] { background: var(--control); }
+.tool-pocket-action[aria-disabled="false"] p { color: var(--text); }
+.tool-pocket-action[aria-disabled="true"] { cursor: default; }
+.tool-pocket-toggle[aria-disabled="false"]::after { content: "未开启"; font-size: 14px; color: var(--text-secondary); }
+.tool-pocket-toggle[aria-pressed="true"] { background: #626262; }
+.tool-pocket-toggle[aria-pressed="true"]::after { content: "已开启"; color: var(--text); }
+
+@media not all {
+  [data-tool-pocket-panel], [data-tool-pocket-details][data-pocket-chosen] { width: 100%; height: auto; }
+  [data-tool-pocket-details] { width: 100%; min-height: 124px; }
+  [data-tool-pocket-panel] { padding: 6px; }
+  [data-tool-pocket-details] { padding-bottom: 16px; }
+  .tool-pocket-detail { margin-inline: 16px; font-size: 16px; }
+  .tool-pocket-summary { gap: 16px; }
+  .tool-pocket-summary img { width: 90px; height: 120px; flex-basis: 90px; }
+  .mobile-content [data-name="刀具库工具栏"] { align-items: flex-start; }
+}

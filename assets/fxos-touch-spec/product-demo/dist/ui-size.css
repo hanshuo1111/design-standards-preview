@@ -1,0 +1,138 @@
+/* The core prototype is a scaled fixed stage: don't let its pre-transform
+   layout width inflate the iPad's root scroll viewport. */
+html { overflow: hidden; }
+
+.ui-size-widget {
+  position: absolute;
+  inset: auto auto 8px 8px;
+  z-index: 7;
+}
+.ui-size-trigger {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 144px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 400 16px / 24px "PingFang SC", "Microsoft YaHei", sans-serif;
+  white-space: nowrap;
+}
+.ui-size-trigger img { display: block; }
+[data-theme="light"] .ui-size-trigger img { filter: brightness(0); opacity: .9; }
+.ui-size-trigger[aria-expanded="true"], .ui-size-trigger:active {
+  color: var(--text);
+  background: var(--bottom-active);
+}
+.ui-size-panel {
+  box-sizing: border-box;
+  position: absolute;
+  bottom: 94px;
+  left: 0;
+  width: 616px;
+  max-height: min(920px, calc(var(--stage-height, 1080px) - 128px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--text);
+  box-shadow: 0 12px 35px #0005, 0 2px 8px #0003;
+  font: 400 23px / 1.35 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.ui-size-heading, .ui-size-row, .ui-size-stepper, .ui-size-control {
+  display: flex;
+  align-items: center;
+}
+.ui-size-heading, .ui-size-row { justify-content: space-between; }
+.ui-size-heading h2 { margin: 0; font-size: 28px; line-height: 38px; font-weight: 600; }
+.ui-size-note { margin: 0 0 14px; font-size: 20px; color: var(--text-secondary); }
+.ui-size-row { min-height: 84px; gap: 12px; border-top: 1px solid var(--divider); }
+.ui-size-stepper { gap: 7px; }
+.ui-size-control { gap: 10px; }
+.ui-size-stepper output {
+  display: grid;
+  place-items: center;
+  min-width: 78px;
+  padding-inline: 6px;
+  font-variant-numeric: tabular-nums;
+  font-family: "FX Roboto", "PingFang SC", sans-serif;
+}
+.ui-size-panel button {
+  display: grid;
+  place-items: center;
+  min-width: 72px;
+  min-height: 72px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--control);
+  color: var(--text);
+}
+.ui-size-stepper button { font: 400 36px / 1 sans-serif; }
+.ui-size-panel .ui-size-close { background: transparent; font: 400 34px / 1 sans-serif; }
+.ui-size-panel button:active:not([aria-disabled="true"]) { background: var(--bottom-active); }
+.ui-size-panel button[aria-disabled="true"] { color: var(--text-placeholder); cursor: default; }
+.ui-size-panel .ui-size-reset {
+  min-width: 104px;
+  padding-inline: 8px;
+  border: 1px solid var(--control);
+  background: transparent;
+  font: 400 19px / 1.2 "PingFang SC", "Microsoft YaHei", sans-serif;
+  white-space: nowrap;
+}
+[data-fx-table-scroll] {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.fx-has-table-row-size [data-fx-table-scroll] > .fx-table :is(th, td) {
+  height: calc(64px + var(--fx-row-offset));
+}
+.fx-has-table-row-size [data-fx-table-scroll] > .fx-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.fx-has-table-row-size [data-fx-table-row] {
+  height: max(var(--fx-row-min-height), calc(var(--fx-row-base-height) + var(--fx-row-offset))) !important;
+}
+.fx-has-table-row-size [data-fx-table-absolute-row] {
+  top: calc(var(--fx-row-base-top) + var(--fx-row-index) * var(--fx-row-offset)) !important;
+}
+.fx-has-table-row-size [data-fx-table-row] > [data-striped-cell],
+.fx-has-table-row-size [data-fx-table-row] > :is([data-name="Frame"], [data-table-head]),
+.fx-has-table-row-size [data-fx-table-row] > :is([data-name="Frame"], [data-table-head]) > [data-striped-cell] {
+  height: 100%;
+}
+.fx-has-table-row-size [data-fx-table-row] [data-table-head] > div {
+  height: 100%;
+}
+.fx-has-font-size [data-fx-size-text] {
+  font-size: max(10px, calc(var(--fx-text-size) + var(--fx-font-offset))) !important;
+}
+/* Keep the short sidebar captions on one line as their font grows. */
+.fx-has-font-size .mobile-sidebar-items > * p[data-fx-size-text] {
+  width: auto;
+  white-space: nowrap;
+}
+
+.ui-size-levels-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 0 7px;
+  border-top: 1px solid var(--divider);
+}
+.ui-size-levels-heading h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.ui-size-levels-heading > span { color: var(--text-secondary); font-size: 17px; }
+.ui-size-level { display: grid; gap: 1px; line-height: 1.2; }
+.ui-size-level small { font-size: 17px; color: var(--text-secondary); }
+.ui-size-font-row { min-height: 80px; }

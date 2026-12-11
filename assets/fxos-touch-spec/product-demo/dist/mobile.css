@@ -1,0 +1,743 @@
+.mobile-content,
+.mobile-scroll-region,
+.mobile-machine-image { display: contents; }
+
+.mobile-overlay-close,
+.mobile-scroll-hint { display: none; }
+
+@media not all {
+  #stage {
+    --mobile-header-height: calc(54px + env(safe-area-inset-top));
+    --mobile-footer-height: calc(60px + env(safe-area-inset-bottom));
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    transform: none;
+  }
+
+  #screen > :first-child {
+    display: grid;
+    grid-template-rows: var(--mobile-header-height) auto minmax(0, 1fr) var(--mobile-footer-height);
+  }
+
+  :is(.mobile-header, .mobile-footer, .mobile-sidebar, .mobile-content) {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    translate: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0;
+  }
+
+  .mobile-header {
+    grid-row: 1;
+    background: var(--header) !important;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .mobile-header.fig-slot > * { position: relative; inset: auto; width: 100%; height: 54px; }
+  .mobile-header:not(.fig-slot) > * { margin-top: calc(env(safe-area-inset-top) / 2); }
+
+  .mobile-header [data-name="logo_标题"] { left: 10px; scale: .63; transform-origin: left center; }
+  .mobile-header [data-name="右"] { top: 50%; right: 2px; gap: 0; }
+  .mobile-header [data-name="右"] > * { display: grid; place-items: center; width: 44px; height: 44px; }
+  .mobile-header [data-name="右"] > :not([data-ui-action], [aria-label="CNC"]) { display: none; }
+  .mobile-header [data-name="右"] > [aria-label="CNC"] { width: 32px; }
+  .mobile-header [data-name="右"] img { max-width: 25px; max-height: 25px; }
+  .mobile-header > [data-name="左"],
+  .mobile-header.fig-slot > * > [data-name="左"] { left: 76px; top: 50%; translate: 0 -50%; }
+  .mobile-header [data-name="左"] > :not([data-name="模式切换"]):not([data-name="左"]) { display: none; }
+  .mobile-header [data-name="模式切换"] { height: 44px; min-width: 44px; width: 46px; }
+  .mobile-header [data-name="模式切换"] p { font-size: 15px; }
+  .mobile-header [data-name="中"] {
+    position: absolute;
+    left: 126px;
+    right: 166px;
+    height: 44px;
+    gap: 0;
+    justify-content: flex-start;
+    translate: 0 -50%;
+    transform: none;
+  }
+  .mobile-header [data-name="中"] > :nth-child(2) { display: none; }
+  .mobile-header [data-name="中"] p { font-size: 12px; }
+  .mobile-header [data-name="中"] :is([class*="px-["], [class*="p-["]) { padding-inline: 4px; }
+
+  .mobile-footer {
+    grid-row: 4;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 2;
+  }
+  .mobile-footer.fig-slot > * { width: 100%; height: 60px; }
+  :is(.mobile-footer:not(.fig-slot), .mobile-footer.fig-slot > *) {
+    display: flex;
+    align-items: center;
+    padding-inline: 4px;
+  }
+  :is(.mobile-footer:not(.fig-slot), .mobile-footer.fig-slot > *) > [data-name="Frame"] {
+    display: contents;
+  }
+  .mobile-footer [data-name="分割线"] { display: none; }
+  .mobile-footer [data-name^="基础控件/底部导航菜单"] {
+    position: relative;
+    inset: auto;
+    transform: none;
+    translate: none;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 52px;
+    padding: 2px 0;
+    gap: 1px;
+  }
+  .mobile-footer [data-name^="基础控件/底部导航菜单/选中"] { order: -1; }
+  .mobile-footer [data-name^="基础控件/底部导航菜单"] p { font-size: 10px; line-height: 14px; white-space: nowrap; }
+  .mobile-footer [data-name^="icon_"] { width: 25px; height: 25px; }
+  .mobile-footer [data-name^="基础控件/底部导航菜单"] > [data-name="Frame"] { gap: 2px; }
+
+  .mobile-sidebar {
+    grid-row: 2;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 4px 8px;
+  }
+  .mobile-sidebar.fig-slot > * { width: max-content; height: auto; min-width: 100%; }
+  .mobile-sidebar .mobile-sidebar-track { position: static; width: max-content; min-width: 100%; }
+  .mobile-sidebar .mobile-sidebar-items {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+    width: max-content;
+    min-width: 100%;
+  }
+  .mobile-sidebar-items > * {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 56px;
+    height: 44px;
+    padding: 0 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .mobile-sidebar-items > * > [data-name="Frame"] { width: auto; height: auto; align-items: center; }
+  .mobile-sidebar-items > * > [data-name="Frame"] > :first-child { width: 19px; height: 19px; }
+  .mobile-sidebar-items p { font-size: 12px; line-height: 1.2; }
+
+  .mobile-content {
+    display: flex;
+    grid-row: 3;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    overflow: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+  .mobile-content > * { flex-shrink: 0; }
+  .mobile-content > :not(.mobile-scroll-region) {
+    position: relative;
+    inset: auto !important;
+    translate: none;
+    width: 100% !important;
+  }
+  .mobile-content :is([data-name="Top navigation"], [data-name="Operation Header"]) { order: -1; }
+  .mobile-content :is([data-name="Top navigation"],[data-name="Operation Header"], [data-name="标题"]):not(.tool-header-preview-row) p {
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-scroll-region {
+    display: block;
+    position: relative;
+    min-width: 0;
+    flex: none;
+    width: 100%;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .mobile-scroll-region > * {
+    position: relative;
+    inset: auto !important;
+    translate: none;
+    flex: none;
+  }
+  .mobile-scroll-region:focus-visible { outline: 2px solid var(--selected); outline-offset: -2px; }
+  .mobile-scroll-region > [data-name="列表"] { width: 1450px; }
+  .mobile-scroll-region > .fig-slot[data-name="列表"] { width: 1756px; }
+  .mobile-scroll-region .fx-table { font-size: 16px; }
+  .mobile-scroll-region .fx-table th { font-size: 15px; }
+  .mobile-scroll-region .fx-table--history td:nth-child(2) { font-size: 15px; }
+  .mobile-scroll-region .fx-table :is(td, th) { height: 48px; padding-inline: 10px; }
+  .mobile-scroll-region :is(.life-list, [data-name="列表"]:not(:has(.fx-table))) { zoom: .76; }
+
+  /* Data pages keep their filters and tabs in flow, with an independent table viewport. */
+  .mobile-content > :is([data-name="File Manager"], [data-name="Program Editor"]),
+  .mobile-content [data-name="Tool Content"] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible;
+  }
+  .mobile-content :is([data-name="File Manager"], [data-name="Tool Content"]) > .fig-slot,
+  .mobile-content [data-name="File Manager"] > [data-name="Frame"]:not(.fig-slot):has([data-name="列表"]) {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .mobile-content :is([data-name="File Manager"], [data-name="Tool Content"]) :is(.fig-slot[data-name="Frame"],[data-name="File Manager"] > [data-name="Frame"]:has(.mobile-scroll-region)):not(.mobile-scroll-region *) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    overflow: visible;
+  }
+  .mobile-content :is([data-name="File Manager"],[data-name="Tool Content"]) .fig-slot[data-name="Frame"] > :not(.mobile-scroll-region),
+  .mobile-content [data-name="File Manager"] > [data-name="Frame"]:has(.mobile-scroll-region) > :not(.mobile-scroll-region),
+  .mobile-content :is([data-name="刀具库工具栏"],[data-name="Toolbar Actions"]):not(.mobile-scroll-region *) {
+    position: relative;
+    inset: auto !important;
+    translate: none;
+    width: 100% !important;
+    height: auto !important;
+    flex: none;
+  }
+  .mobile-content :is([data-name$="选项卡"], [data-name="分段选择器"], [data-name="坐标系切换"]):not(.mobile-scroll-region *) {
+    max-width: 100%;
+    min-height: 44px;
+    height: auto !important;
+  }
+  .mobile-content .segment:not(.mobile-scroll-region *) { min-height: 44px; }
+  .mobile-content .segment:not(.mobile-scroll-region *) p { font-size: 14px; }
+  .mobile-content :is([data-name="统计区间"],[data-name="履历筛选栏"],[data-name="刀具清单工具栏"],[data-name="刀具库工具栏"],[data-name="Toolbar Actions"],[data-name="分页"]):not(.mobile-scroll-region *),
+  .mobile-content :is([data-name="履历筛选栏"], [data-name="刀具清单工具栏"], [data-name="刀具库工具栏"]) > .flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    min-width: 0;
+    gap: 6px;
+  }
+  .mobile-content [data-name="统计区间"]:not(.fig-slot) { padding: 0 0 6px; }
+  .mobile-content :is([data-name="履历筛选栏"], [data-name="刀具清单工具栏"], [data-name="刀具库工具栏"]) > .flex { flex: 1 1 auto; }
+  .mobile-content :is([data-name="履历筛选栏"], [data-name="统计区间"], [data-name="分页"], [data-name="刀具清单工具栏"], [data-name="刀具库工具栏"], [data-name="Toolbar Actions"]) { zoom: .76; }
+  .mobile-content .fig-slot :is([data-name="履历筛选栏"], [data-name="统计区间"], [data-name="分页"], [data-name="刀具清单工具栏"], [data-name="Toolbar Actions"]):not(.fig-slot) { zoom: 1; }
+  .mobile-content [data-name="分页"] { margin-inline-start: auto; }
+  .mobile-content :is([data-name="履历筛选栏"],[data-name="分页"],[data-name="统计区间"],[data-name="刀具清单工具栏"],[data-name="刀具库工具栏"],[data-name="Toolbar Actions"]) p { font-size: 18px; }
+  .mobile-content [data-name="Bottom Handle"] { display: none; }
+  .mobile-content :is([data-node-id="199:65379"], [data-node-id="199:62151"], [data-node-id="199:66158"],[data-node-id="199:66285"]) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: none;
+    min-height: auto;
+    padding: 10px;
+  }
+  .mobile-content :is([data-node-id="199:62151"], [data-node-id="199:66158"],[data-node-id="199:66285"]) > [data-name="顶部标题栏"] {
+    position: relative;
+    padding: 0 0 8px;
+    order: -1;
+  }
+  .mobile-content [data-node-id="199:65379"] > [data-name="分页"] { order: 1; }
+  .mobile-content [data-name="统计区间"] [data-name="Time Range Options"] { flex-wrap: wrap; height: auto; }
+  .mobile-content [data-name="统计区间"] [data-name="Time Range Options"] > * { width: 88px; }
+  .mobile-content [data-name="统计区间"]:not(.fig-slot) { width: 100%; flex-wrap: wrap; }
+  .mobile-scroll-region > .mobile-scroll-hint {
+    position: sticky;
+    inset: auto auto auto 0 !important;
+    display: block;
+    width: fit-content;
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  #screen:is([data-screen="operations"], [data-screen="magazine"]) .mobile-content > [data-name="Frame"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    height: auto !important;
+  }
+  #screen:is([data-screen="operations"], [data-screen="magazine"]) .mobile-content > [data-name="Frame"] > .fig-slot {
+    position: relative;
+    inset: auto !important;
+    width: min(100%, 220px) !important;
+    height: 48px !important;
+    zoom: .8;
+  }
+  #screen[data-screen="magazine"] .mobile-content > [data-name="Frame"] > .fig-slot[data-name="Search"] {
+    width: min(100%, 334px) !important;
+  }
+  #screen[data-screen="magazine"] .mobile-content [data-name="搜索"] {
+    width: 100%;
+    height: 100%;
+  }
+  #screen:is([data-screen="operations"], [data-screen="magazine"]) .mobile-content > .fig-slot:not([data-name="Frame"]) { height: auto !important; }
+  #screen:is([data-screen="operations"], [data-screen="magazine"]) .mobile-content > .fig-slot:not([data-name="Frame"]) > * { min-height: 44px; flex-wrap: wrap; gap: 8px; }
+  .mobile-content [data-name="Operation Header"] > :last-child p { font-size: 13px; }
+  .mobile-content [data-name="Import and Export Actions"] { zoom: .75; }
+
+  /* Dashboard cards keep their plots intact and flow down the page. */
+  #screen[data-screen="home"] .mobile-content { container-type: inline-size; }
+  .mobile-content [data-name="Dashboard content"] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .mobile-content [data-name="Machine preview"] { width: 100%; height: 230px; }
+  .mobile-content [data-name="Machine preview"] > :first-child { width: 100%; height: 100%; left: 50%; }
+  .mobile-content [data-name="Machine preview"] img { object-fit: cover; object-position: center 65%; }
+  .mobile-content [data-name="Machine name panel"] > p { font-size: 25px; }
+  .mobile-content [data-name="Machine name panel"] { gap: 8px; }
+  .mobile-content [data-name="Axis coordinates panel"] { flex: auto; overflow: visible; }
+  .mobile-content [data-name="Axis coordinates content"] {
+    position: relative;
+    inset: auto;
+    width: 632px;
+    zoom: var(--mobile-card-scale, .56);
+    gap: 12px;
+  }
+  .mobile-content [data-name="Axis coordinates content"] > * { flex-direction: column; gap: 12px; width: 100%; }
+  .mobile-content [data-name="Axis coordinates content"] > * > * { flex: none; width: 100%; }
+  .mobile-content [data-name="Axis coordinates content"] .segment { min-height: 52px; }
+  .mobile-content [data-name="Axis coordinates content"] .segment p { font-size: 22px; }
+
+  .mobile-machine-image {
+    position: relative;
+    display: block;
+    height: clamp(206px, 58vw, 400px);
+    background: #07090c;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .mobile-machine-image > :first-child { inset: 0; translate: none; width: 100%; height: 100%; }
+  .mobile-machine-image img { object-fit: cover; object-position: center; }
+  .mobile-content > [data-name="应用内容区"] {
+    min-height: 100%;
+    height: auto;
+    border-radius: 4px;
+    padding: 12px;
+  }
+  .mobile-content [data-name="应用启动器"],
+  #overlay [data-name="Menu Grid"] {
+    position: static;
+    translate: none;
+    width: 100%;
+    display: grid;
+    grid-template: auto / repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 14px 4px;
+    padding: 4px;
+  }
+  #overlay [data-name="Menu Grid"] > * { display: contents; }
+  :is(.mobile-content [data-name="应用启动器"], #overlay [data-name="Menu Grid"]) :is([data-name="应用"], [data-name$=" Item"]) {
+    position: relative;
+    grid-area: auto;
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  :is(.mobile-content [data-name="应用启动器"], #overlay [data-name="Menu Grid"]) :is([data-name="应用"], [data-name$=" Item"]) > :first-child {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  :is(.mobile-content [data-name="应用启动器"], #overlay [data-name="Menu Grid"]) :is([data-name="应用"], [data-name$=" Item"]) > :first-child > * {
+    position: relative;
+    inset: auto;
+    translate: none;
+    scale: .7;
+  }
+  :is(.mobile-content [data-name="应用启动器"], #overlay [data-name="Menu Grid"]) :is([data-name="应用"], [data-name$=" Item"]) > :last-child {
+    position: relative;
+    inset: auto;
+    translate: none;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  #screen:is([data-screen="program"], [data-screen="transfer"]) .mobile-content :is([data-name="File Manager"], [data-name="Program Editor"]) {
+    overflow: hidden;
+  }
+  .mobile-content :is([data-name="存储位置与容量"],[data-name="Storage Header"]) {
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    zoom: .78;
+  }
+  .mobile-content :is([data-name="文件操作工具栏"], [data-name="Editor Toolbar"]) {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    zoom: .75;
+  }
+  .mobile-content :is([data-name="文件操作工具栏"], [data-name="Editor Toolbar"]) > :last-child { flex: 1 1 180px; }
+  .mobile-content [data-name="文件列表"] { width: 100%; min-width: 305px; height: auto; }
+  .mobile-content [data-name="文件列表"] > * { width: 100%; height: 48px; }
+  .mobile-content [data-name="文件列表"] p { font-size: 14px; }
+  .mobile-content [data-name="文件列表"] :is([data-name="Size Header"],[data-name="File Size"]) { width: 60px; }
+  .mobile-content :is([data-node-id="199:62246"],[data-node-id="199:66253"]) { order: 1; zoom: .7; flex-wrap: wrap; }
+  .mobile-content [data-node-id="199:62278"] { min-height: 510px; overflow: auto; }
+  .mobile-content [data-node-id="199:62279"] { position: relative; }
+  .mobile-content [data-node-id="199:62293"] { inset: auto auto 0 0; width: 44px; height: calc(100% - 100px); }
+  .mobile-content [data-node-id="199:62295"] { left: 55px; }
+  .mobile-content :is([data-node-id="199:62294"],[data-node-id="199:62295"]) p { font-size: 15px; }
+
+  #screen[data-screen="history-settings"] [data-name="Settings Content"] {
+    max-height: none;
+    overflow: visible;
+  }
+  .mobile-content :is([data-name="History Fields"], [data-name="Event Fields"] > *) {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .mobile-content :is([data-node-id="199:66011"],[data-node-id="199:66045"],[data-node-id="199:66067"]) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+    gap: 8px;
+  }
+  .mobile-content :is([data-node-id="199:66010"],[data-node-id="199:66044"]) > [data-name="tob标签页"] { position: static; }
+  .mobile-content :is([data-name="History Fields"],[data-name="Event Fields"]) [role="switch"] { gap: 6px; }
+  .mobile-content :is([data-name="Settings Content"],[data-name="Content Settings"]) [role="switch"] > :first-child { 
+    transform-origin: left center;
+    zoom: .67;
+  }
+  .mobile-content :is([data-name="Settings Content"],[data-name="Content Settings"]) [role="switch"] p {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .mobile-content :is([data-name="Settings Content"],[data-name="Content Settings"]) p { font-size: 15px; }
+  .mobile-content :is([data-name="History Fields"],[data-name="Event Fields"]) [class*="gap-[16px]"] { gap: 8px; }
+  .mobile-content [data-name="Event Fields"] > * > [data-name="tob标签页"] { margin-left: 0; }
+  .mobile-content [data-node-id="199:66082"] > :has(.downtime-field) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 48px;
+    gap: 6px;
+    width: 100%;
+  }
+  .mobile-content .downtime-field { padding-inline: 8px; height: 46px; width: auto; min-width: 0; }
+  .mobile-content .downtime-field [data-name$=" Time"] { display: none; }
+  .mobile-content .downtime-input { font-size: 16px; }
+  .mobile-content .downtime-field[data-name="输入框"] { grid-area: 2 / 1 / 3 / 4; width: 100%; }
+  .mobile-content [data-node-id="199:66082"] > :has(.downtime-field) > :last-child { grid-area: 2 / 4; width: 46px; height: 46px; }
+
+  .mobile-content :is([data-node-id="199:64541"],[data-node-id="199:64557"],[data-node-id="199:64583"],[data-node-id="199:64884"]) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+    width: 100%;
+    padding: 10px;
+    overflow: visible;
+  }
+  .mobile-content :is([data-node-id="199:64541"],[data-node-id="199:64557"],[data-node-id="199:64583"]) > * {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+  }
+  .mobile-content [data-name="功能开关"] { flex-direction: column; align-items: stretch; gap: 6px; width: 100%; }
+  .mobile-content [data-name="功能开关"] > * { width: 100%; min-height: 44px; gap: 8px; }
+  .mobile-content [data-node-id="199:64580"] { align-self: flex-start; min-height: 44px; order: -1; }
+  .mobile-content .tool-header-preview-row { flex-wrap: wrap; }
+  .mobile-content .tool-header-preview { flex-wrap: wrap; overflow: visible; height: auto; }
+  .mobile-content .tool-header-preview > * { padding-inline: 8px; height: 30px; }
+  .mobile-content [data-node-id="199:64584"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    gap: 8px;
+    width: 100%;
+    align-items: start;
+  }
+  .mobile-content [data-node-id="199:64584"] > * { width: 100%; }
+  .mobile-content [data-node-id="199:64584"] > * > :nth-child(2) > label { min-height: 24px; }
+  .mobile-content [data-node-id="199:64885"],
+  .mobile-content [data-node-id="199:64885"] > * { width: 100%; }
+  .mobile-content [data-node-id="199:64885"] > :not(p) { flex-wrap: wrap; gap: 6px; }
+  .mobile-content [data-node-id="199:64885"] [data-name="下拉选择框"] { width: min(100%, 180px); height: 48px; }
+
+  .mobile-content [data-node-id="199:62863"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .mobile-content [data-node-id="199:62863"] > * {
+    grid-column: 1 / -1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .mobile-content [data-node-id="199:62864"] { height: auto; flex-wrap: wrap; padding: 0 0 8px; gap: 6px; }
+  .mobile-content [data-node-id="199:62866"] { position: relative; inset: auto; width: 100%; flex-wrap: wrap; gap: 8px; }
+  .mobile-content [data-node-id="199:62866"] .flex { flex-wrap: wrap; gap: 6px; max-width: 100%; }
+  .mobile-content [data-node-id="199:62852"] { display: flex; width: 100%; gap: 2px; padding: 4px; }
+  .mobile-content [data-node-id="199:62852"] > * { flex: 1 1 0; width: auto; min-width: 0; padding-inline: 3px; }
+  .mobile-content [data-node-id="199:62852"] p { font-size: 12px; white-space: nowrap; }
+  .mobile-content [data-node-id="199:62866"] [data-name="图标按钮/描边按钮"] { height: 44px; padding-inline: 8px; }
+  .mobile-content [data-node-id="199:62864"] p { font-size: 14px; }
+  .mobile-content :is([data-node-id="199:62883"], [data-node-id="199:62890"]) {
+    grid-column: auto !important;
+    zoom: .72;
+    height: 278px;
+  }
+  .mobile-content [data-node-id="199:62897"] > :last-child { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); width: 100%; gap: 6px; }
+  .mobile-content [data-node-id="199:62897"] > :last-child > * { width: 100%; height: 50px; }
+  .mobile-content :is([data-node-id="199:62883"],[data-node-id="199:62890"]) > p {
+    left: 50%;
+    translate: -50% 0;
+    z-index: 1;
+  }
+  .mobile-content :is([data-node-id="199:62883"],[data-node-id="199:62890"]) > :last-child > * {
+    left: 50%;
+    translate: -50% 0;
+  }
+  .mobile-content [data-node-id="199:62897"] > :last-child p { font-size: 13px; white-space: nowrap; }
+  .mobile-content [data-node-id="199:62897"] > :last-child > * > :last-child { left: auto; right: 12px; top: 50%; translate: 0 -50%; }
+  .mobile-content [data-node-id="199:62921"] { width: 1756px; height: auto; zoom: .82; }
+  .mobile-content [data-node-id="199:63002"] .flex { max-width: 100%; min-width: 0; }
+  .mobile-content [data-node-id="199:63002"] [data-name="进度条"] { width: 100%; }
+  .mobile-content [data-node-id="199:63006"] > * { width: 100%; }
+  .mobile-content [data-node-id="199:63006"] { width: 100%; }
+
+  .mobile-content :is([data-node-id="199:63073"],[data-node-id="199:63160"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 8px;
+  }
+  .mobile-content :is([data-node-id="199:63073"],[data-node-id="199:63160"]) > * {
+    position: relative;
+    inset: auto;
+    width: 200px;
+    zoom: .68;
+  }
+
+  .mobile-content [data-node-id="199:65900"] { flex-wrap: wrap; gap: 8px; height: auto; }
+  .mobile-content [data-node-id="199:65900"] > * { position: static; translate: none; }
+  .mobile-content [data-node-id="199:65900"] [data-name="标题"] { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  .mobile-content [data-node-id="199:65900"] [data-name="tob标签页"] { zoom: .76; }
+  .mobile-content [data-node-id="199:65770"] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+    padding: 10px;
+  }
+  .mobile-content [data-node-id="199:65770"] > * {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .mobile-content [data-node-id="199:65770"] > :first-child { display: none; }
+  .mobile-content [data-node-id="199:65791"] { height: auto; flex-wrap: wrap; justify-content: flex-start; padding: 0 0 8px; gap: 6px; }
+  .mobile-content [data-node-id="199:65791"] p { font-size: 14px; }
+  .mobile-content :is([data-node-id="199:65794"],[data-node-id="199:65819"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+  }
+  .mobile-content [data-node-id="199:65794"] > * { width: 100%; height: 113px; }
+  .mobile-content [data-node-id="199:65794"] > * > :last-child { top: 85px; right: 6px; }
+  .mobile-content [data-node-id="199:65794"] p { font-size: 13px; white-space: normal; }
+  .mobile-content [data-node-id="199:65794"] > * > :nth-child(2) p { font-size: 23px; }
+  .mobile-content [data-node-id="199:65794"] > * > :last-child p { font-size: 11px; }
+  .mobile-content [data-node-id="199:65819"] > [data-name="Vector"] { display: none; }
+  .mobile-content [data-node-id="199:65819"] > * { padding: 6px; background: var(--page); border-radius: 4px; }
+  .mobile-content [data-node-id="199:65851"] { overflow: hidden; height: 16px; }
+  .mobile-content [data-node-id="199:65851"] > * { left: var(--mobile-bar-start); width: var(--mobile-bar-width); height: 100%; }
+  .mobile-content :is([data-node-id="199:65881"],[data-node-id="199:65887"]) { gap: 6px; justify-content: space-between; }
+  .mobile-content :is([data-node-id="199:65881"],[data-node-id="199:65887"]) p { font-size: 12px; }
+  .mobile-content [data-node-id="199:65918"] { height: 418px; }
+  .mobile-content [data-node-id="199:65919"] { position: relative; flex-wrap: wrap; gap: 6px; padding: 8px; }
+  .mobile-content [data-node-id="199:65920"] { width: 100%; }
+  .mobile-content [data-node-id="199:65933"] { left: 3px; font-size: 12px; }
+  .mobile-content [data-node-id="199:65947"] { left: 37px; right: 8px; gap: 0; justify-content: space-between; font-size: 11px; }
+  .mobile-content [data-node-id="199:65940"] { left: 37px; width: calc(100% - 45px); }
+  .mobile-content [data-node-id="199:65956"] > * {
+    left: calc(37px + (100% - 45px) * var(--mobile-chart-start));
+    width: calc((100% - 45px) * var(--mobile-chart-width));
+    background: #a6a6a6;
+  }
+  .mobile-content [data-node-id="199:65956"] > * > * { display: none; }
+
+  /* Overlays remain in the current page, below the persistent status controls. */
+  #overlay[data-screen]:not([data-screen="status"]) {
+    inset: var(--mobile-header-height) 0 var(--mobile-footer-height);
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  #overlay[data-screen]:not([data-screen="status"]) > * {
+    position: relative;
+    inset: auto !important;
+    translate: none;
+    transform: none;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 100%;
+    overflow: auto;
+    border-radius: 8px 8px 0 0;
+  }
+  #overlay:is([data-screen="messages"],[data-screen="tool-detail"]) { justify-content: flex-end !important; }
+  #overlay:is([data-screen="messages"],[data-screen="tool-detail"]) > * { height: 100% !important; max-width: 540px; }
+  #overlay[data-screen="status"] { inset: var(--mobile-header-height) 0 auto; height: auto; max-height: 55dvh; overflow: auto; }
+  #overlay[data-screen="status"] > * { position: relative; inset: auto; width: 100%; height: auto; padding: 8px; }
+  #overlay[data-screen="status"] > * > *,
+  #overlay[data-screen="status"] > * > * > [data-name="Frame"] {
+    position: relative;
+    inset: auto;
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  #overlay[data-screen="status"] [data-name="col"] { width: 61px; min-height: 54px; }
+  #overlay[data-screen="status"] p { font-size: 11px; }
+  #overlay[data-screen="status"] [data-status-cycle-labels] {
+    width: max-content;
+    max-width: 100%;
+    margin-bottom: 6px;
+  }
+  .status-cycle-symbol { display: block; margin: 2px auto; }
+  #overlay[data-screen="status"] [data-status-detail-items] [data-name="col"] > :first-child { height: 32px; }
+
+  #overlay[data-screen="apps"] { padding-bottom: var(--apps-footer-gap); }
+  #overlay[data-screen="apps"] > * { padding: 10px; max-width: 540px; }
+  .mobile-overlay-close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    margin-bottom: 4px;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    background: var(--control);
+    color: var(--text);
+    font-size: 26px;
+  }
+
+  #overlay[data-screen="program-popup"] { align-items: center !important; padding: 8px; }
+  #overlay[data-screen="program-popup"] > * { max-width: 540px; border-radius: 8px !important; }
+  #overlay [data-node-id="199:66482"] { position: relative; height: 56px; }
+  #overlay [data-name="Dialog Content"] { position: relative; inset: auto; width: 100%; padding: 10px; gap: 8px; }
+  #overlay [data-name="Dialog Content"] p { white-space: normal; font-size: 15px; }
+
+  #overlay[data-screen="messages"] [data-name="Notification header"] { top: 14px; left: 12px; }
+  #overlay[data-screen="messages"] [data-name="关闭按钮"] { top: 6px; left: auto; right: 8px; }
+  #overlay[data-screen="messages"] [data-name="分割线"] { top: 58px; width: 100%; }
+  #overlay .notification-segments { position: relative; inset: auto; margin: 68px 8px 8px; width: auto; height: 54px; }
+  #overlay .notification-segments > .segment { width: calc(50% - 2px); }
+  #overlay .notification-segments p { font-size: 16px; }
+  #overlay [data-name="Notification list"] { position: relative; inset: auto; width: auto; margin: 8px; }
+  #overlay [data-name="Notification list"] > * {
+    min-height: 98px;
+    height: auto;
+    padding: 12px 10px 12px 62px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    align-items: start;
+  }
+  #overlay [data-name="Notification list"] [data-name="类型标识"] { height: 100%; }
+  #overlay [data-name="Notification list"] [data-name="通知类型"] { left: 10px; top: 12px; translate: none; scale: .84; }
+  #overlay [data-name="Notification list"] [data-name^="信息数量"] { left: 46px; top: 9px; }
+  #overlay [data-name="Notification list"] > * > :nth-last-child(-n+3) {
+    position: static;
+    translate: none;
+    width: auto;
+    font-size: 14px;
+    white-space: normal;
+  }
+  #overlay [data-name="Notification list"] > * > :last-child { grid-column: 1 / -1; }
+
+  #overlay[data-screen="tool-detail"] > .fig-slot > *,
+  #overlay[data-screen="tool-detail"] [data-name="Detail drawer"] {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  #overlay [data-name="Drawer content"] { width: 100%; zoom: .76; }
+  #overlay [data-name="Drawer content"] :is(p, div) { max-width: 100%; }
+  #overlay [data-node-id="199:65306"] { position: relative; inset: auto; padding: 10px; width: 100%; }
+  #overlay [data-node-id="199:65306"] > * { column-gap: 8px; grid-template-columns: minmax(0,1fr) auto; }
+  #overlay [data-node-id="199:65306"] p { font-size: 15px; }
+
+  .mobile-content [data-node-id="199:63612"] { height: auto; padding: 8px; }
+  .mobile-content [data-node-id="199:63612"] + [data-name="Tool Content"] { overflow: visible; }
+  .mobile-content [data-node-id="199:63827"] { width: 542px; height: 736px; zoom: .68; }
+  .mobile-content [data-name="Tool Content"] > .fig-slot:has([data-node-id="199:63827"]) { padding: 0; }
+
+
+  #feedback { bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 5; max-width: calc(100% - 24px); }
+}
+
+@media not all {
+  .mobile-header [data-name="中"] { justify-content: center; }
+  .mobile-header [data-name="中"] > :nth-child(2) { display: flex; }
+  .mobile-header [data-name="右"] > [data-name="Frame"] { display: grid; width: auto; margin-inline: 8px; }
+  .mobile-header [data-name="右"] > [data-name="Frame"] p { font-size: 14px; }
+  .mobile-header [aria-label="CNC"] img { margin: auto; }
+  .mobile-footer [data-name^="基础控件/底部导航菜单"] p { font-size: 13px; line-height: 18px; }
+
+  .mobile-content [data-name="Machine preview"] { height: clamp(280px, 38vw, 340px); }
+  #screen[data-screen="machine"] .mobile-machine-image { flex: 1 0 400px; height: auto; }
+  .mobile-content [data-name="Axis coordinates content"] { width: 1270px; }
+  .mobile-content [data-name="Axis coordinates content"] > * { flex-direction: row; }
+  .mobile-content [data-name="Axis coordinates content"] > * > * { flex: 1 1 0; width: auto; }
+
+  .mobile-content [data-node-id="199:62897"] > :last-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #overlay[data-screen="apps"] > * { max-width: 720px; }
+  #overlay [data-name="Menu Grid"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media not all {
+  .mobile-content [data-name="Dashboard content"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: stretch;
+    min-height: 100%;
+  }
+  .mobile-content [data-name="Dashboard content"] > .machine-web-card {
+    height: 100%;
+    min-height: 360px;
+  }
+  .mobile-content [data-name="Axis coordinates panel"] { min-width: 0; }
+  .mobile-content [data-name="Axis coordinates content"] { margin-inline: auto; }
+}

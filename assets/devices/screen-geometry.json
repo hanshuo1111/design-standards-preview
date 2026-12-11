@@ -1,0 +1,54 @@
+{
+  "web": {
+    "asset": "laptop-realistic-v1.png",
+    "canvas": [
+      1536,
+      1024
+    ],
+    "ui_rect": [
+      156,
+      80,
+      1224,
+      688.5
+    ]
+  },
+  "touch": {
+    "asset": "touch-panel-realistic-v1.png",
+    "canvas": [
+      1536,
+      1024
+    ],
+    "ui_rect": [
+      170,
+      158,
+      1198,
+      673.875
+    ]
+  },
+  "edge": {
+    "asset": "edge-terminal-realistic-v1.png",
+    "canvas": [
+      1254,
+      1254
+    ],
+    "ui_rect": [
+      184,
+      268,
+      886,
+      664.5
+    ]
+  },
+  "pda": {
+    "asset": "pda-realistic-v1.png",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "ui_rect": [
+      243,
+      200,
+      537,
+      1163.5
+    ]
+  }
+}

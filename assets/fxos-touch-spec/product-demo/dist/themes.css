@@ -1,0 +1,182 @@
+:root {
+  --header: #383838;
+  --bottom-active: #2c2c2c;
+  --table-header: #333333;
+  --table-row-alternate: #333333;
+  --table-button: #5e5e5e;
+  --table-slot: #5e5e5e;
+  --search-background: #2c2c2c;
+  --theme-choice-active: #4b4b4b;
+  --theme-choice-idle: #383838;
+  --focus: rgba(255, 255, 255, .9);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bottom-active: #e7e7e7;
+  --page: #eeeeee;
+  --panel: #ffffff;
+  --control: #dcdcdc;
+  --selected: #dcdcdc;
+  --divider: #e7e7e7;
+  --table-header: #e7e7e7;
+  --table-row-base: #ffffff;
+  --table-row-alternate: #f3f3f3;
+  --table-button: #eeeeee;
+  --table-slot: #eeeeee;
+  --text: rgba(0, 0, 0, .9);
+  --text-secondary: rgba(0, 0, 0, .6);
+  --text-placeholder: rgba(0, 0, 0, .4);
+  --search-background: #f3f3f3;
+  --theme-choice-active: #e7e7e7;
+  --theme-choice-idle: #ffffff;
+  --focus: rgba(0, 0, 0, .9);
+}
+[data-figma-fill]:not(.segment, [data-pressed="true"]) { background-color: var(--figma-dark-fill) !important; }
+[data-figma-ink]:not(.segment, .segment *) { color: var(--figma-dark-ink) !important; }
+[data-figma-stroke] { border-color: var(--figma-dark-stroke) !important; }
+[data-theme="light"] [data-figma-fill]:not(.segment, [data-pressed="true"]) { background-color: var(--figma-light-fill) !important; }
+[data-theme="light"] [data-figma-ink]:not(.segment, .segment *) { color: var(--figma-light-ink) !important; }
+[data-theme="light"] [data-figma-stroke] { border-color: var(--figma-light-stroke) !important; }
+
+.fx-table th, [data-table-head] > div, :is([data-name="文件列表"], [data-name="列表"]) > :first-child > :is([data-name="Name Header"], [data-name="Size Header"], [data-name="Table Header"]) {
+  background-color: var(--table-header) !important;
+}
+#screen[data-screen="magazine"] [data-table-head] p {
+  color: var(--text-secondary) !important;
+}
+.fx-table button:not([aria-pressed="true"]) { background: var(--table-button); }
+.table-slot { background: var(--table-slot); }
+[data-name="搜索"]:has([data-source-search]) { background-color: var(--search-background) !important; }
+[data-name="顶部状态栏"], [data-node-id="144:10709"], [data-node-id="155:11126"], #overlay[data-screen="status"] > * { --focus: rgba(255,255,255,.9); }
+[data-theme="light"] [data-theme-ink]:not(:is([data-name="顶部状态栏"], [data-node-id="144:10709"], [data-node-id="155:11126"], #overlay[data-screen="status"]) *) {
+  filter: brightness(0);
+}
+
+[data-theme-option] { background-color: var(--theme-choice-idle); }
+[data-theme-option][aria-pressed="true"] { background-color: var(--theme-choice-active); }
+[data-theme-option] > p { color: var(--text-secondary); }
+[data-theme-option][aria-pressed="true"] > p { color: var(--text); }
+
+[data-theme="light"] #overlay[data-screen="apps"] [data-placeholder-icon] {
+  background: rgb(0 0 0 / calc(.4 / .9));
+}
+[data-theme="light"] #overlay[data-screen="apps"] [data-name$=" Icon"] { background-color: #e7e7e7 !important; }
+[data-theme="light"] #overlay[data-screen="apps"] > [role="dialog"] { background-color: #ffffff !important; }
+[data-theme="light"] #overlay[data-screen="apps"] [data-app-placeholder] > p { color: rgba(0,0,0,.4) !important; }
+[data-theme="light"] #overlay[data-screen="apps"] [data-name$=" Item"]:not([data-app-placeholder]) > p { color: var(--text) !important; }
+
+[data-theme="light"] .machine-web-viewer,
+[data-theme="light"] .machine-viewer-toolbar button { background: #ffffff; }
+[data-theme="light"] .machine-viewer-toolbar button:hover { background: #f3f3f3; }
+[data-theme="light"] .machine-viewer-toolbar button img { filter: brightness(0); }
+[data-theme="light"] .machine-viewer-title p { color: var(--text); }
+
+[data-theme="light"] .tool-pocket-toggle[aria-pressed="true"] { background: #dcdcdc; }
+[data-theme="light"] #feedback { background: var(--panel); border-color: #dcdcdc; }
+
+[data-theme="light"] #screen[data-screen="machine"] [data-node-id="155:11126"] {
+  background-color: var(--header);
+}
+[data-theme="light"] :is([data-name="底部操作栏"], [data-name="Bottom Toolbar"]) p {
+  color: var(--text-secondary) !important;
+}
+[data-theme="light"] [data-name="Bottom Toolbar"] [data-name="分割线"] { opacity: .4; }
+#overlay[data-screen="apps"] > [role="dialog"] {
+  box-shadow: 0 6px 30px 5px rgba(0, 0, 0, .26);
+}
+[data-theme="light"] #overlay:is([data-screen="apps"], [data-screen="messages"], [data-screen="program-popup"]) > [role="dialog"] {
+  box-shadow: 0 5px 5px -3px rgba(0,0,0,.1),
+    0 8px 10px 1px rgba(0,0,0,.06),
+    0 3px 14px 2px rgba(0,0,0,.05);
+}
+
+/* Keep the interactive magazine above its paired design surface. */
+
+.theme-toggle {
+  --theme-toggle-size: 32px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--theme-toggle-size);
+  width: var(--theme-toggle-size);
+  height: var(--theme-toggle-size);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, .9);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+}
+.theme-toggle-icon {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  mask: url("assets/theme-mode-dark.svg") center / contain no-repeat;
+}
+[data-theme="light"] .theme-toggle-icon { mask-image: url("assets/theme-mode-light.svg"); }
+.theme-toggle:hover { background: #4b4b4b; }
+.theme-toggle:active { background: #2c2c2c; }
+@media not all {
+  .mobile-header [data-name="右"] > .theme-toggle {
+    width: var(--theme-toggle-size);
+    height: var(--theme-toggle-size);
+  }
+}
+
+:root { --bottom-disabled-ink: rgba(255, 255, 255, .26); }
+:root[data-theme="light"] { --bottom-disabled-ink: rgba(0, 0, 0, .26); }
+#screen [data-name^="基础控件/底部导航菜单"][aria-disabled="true"] { cursor: default; }
+#screen [data-name^="基础控件/底部导航菜单"][aria-disabled="true"] p {
+  color: var(--bottom-disabled-ink) !important;
+}
+#screen [data-name^="基础控件/底部导航菜单"][aria-disabled="true"] img {
+  opacity: calc(.26 / .9);
+}
+
+#screen [data-name^="基础控件/底部导航菜单"]:not([aria-current="page"]) {
+  background-color: transparent !important;
+}
+#screen[data-screen="life"] .life-group { --table-row-alternate: var(--table-row-base); }
+
+#screen:is([data-screen="gantt"], [data-screen="production"])
+  :is([data-name="Rectangle"], [data-name="进度"])[class*="#5ec41a"] { background-color: #7dd13d; }
+#screen:is([data-screen="gantt"], [data-screen="production"])
+  :is([data-name="Rectangle"], [data-name="进度"])[class*="#fa9f16"] { background-color: #ffb940; }
+#screen:is([data-screen="gantt"], [data-screen="production"])
+  :is([data-name="Rectangle"], [data-name="进度"])[class*="#ff4530"] { background-color: #ff6f59; }
+
+[data-theme="light"] [role="switch"] img[src$="/cb271.svg"] {
+  content: url("assets/switch-off-light.svg");
+}
+.fx-table--library {
+  width: calc(100% - 32px);
+  margin: 16px;
+}
+.fx-table--library th:nth-child(1) { width: 9%; }
+.fx-table--library th:nth-child(2) { width: 14%; }
+.fx-table--library th:nth-child(3) { width: 22.5%; }
+.fx-table--library th:nth-child(4) { width: 19.2%; }
+.fx-table--library th:nth-child(5) { width: 16%; }
+#screen[data-screen="tool-editor"] :is([data-node-id="199:63837"], [data-node-id="199:63850"]) {
+  --figma-dark-fill: #333333 !important;
+}
+.tool-table-status { padding: 4px 8px; border-radius: 2px; font-size: 16px; }
+.tool-table-status[data-state="warning"] { background: rgba(255,198,37,.1); color: #ffb940; }
+.tool-table-status[data-state="error"] { background: rgba(229,112,103,.1); color: #ff6f59; }
+[data-theme="light"] .tool-table-status[data-state="warning"] { color: #ad5c00; }
+[data-theme="light"] .tool-table-status[data-state="error"] { color: #b31510; }
+
+.device-light-arc { display: none; }
+[data-theme="light"] .device-light-arc { display: block; }
+[data-theme="light"] :is([data-node-id="279:20994"], [data-node-id="279:20998"]) > :not(.device-light-arc),
+[data-theme="light"] :is([data-node-id="279:20995"], [data-node-id="279:20999"]) { display: none; }
+/* The light gauge artwork includes the card fill, so paint the readout above it. */
+:is([data-node-id="199:62883"], [data-node-id="199:62890"]) > :is(p, [data-name="Frame"]) {
+  z-index: 1;
+}
+#screen[data-screen="device"] [data-node-id="199:62902"] > div > p {
+  color: var(--text-secondary) !important;
+}
+[data-theme="light"] .fx-table--tools .table-slot { background: #eeeeee; }
+[data-theme="light"] .fx-table--tools .table-slot-spindle { background: rgba(255,198,37,.1); color: #ad5c00; }

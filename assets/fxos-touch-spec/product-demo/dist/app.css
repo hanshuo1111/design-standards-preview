@@ -1,0 +1,430 @@
+:root {
+  color-scheme: dark;
+  --page: #2c2c2c;
+  --panel: #383838;
+  --control: #4b4b4b;
+  --table-row-base: #383838;
+  --selected: #909090;
+  --segment-radius: 4px;
+  --divider: #4b4b4b;
+  --text-placeholder: rgba(255,255,255,.4);
+  --text-secondary: rgba(255,255,255,.6);
+  --text: rgba(255,255,255,.9);
+}
+body { margin: 0; background: var(--page); overflow: hidden; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--text); }
+#stage { position: absolute; width: 1920px; height: var(--stage-height, 1080px); left: 50%; top: 50%; transform: translate(-50%,-50%) scale(var(--stage-scale, 1)); }
+#screen, .fig-canvas { width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--page); }
+#overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+#overlay > * { pointer-events: auto; }
+#overlay > [role="dialog"]:focus { outline: none; }
+#overlay[data-screen="status"] {
+  inset: 54px 0 auto;
+  height: 118px;
+  z-index: 4;
+  overflow: hidden;
+  box-shadow: 0 12px 20px -6px rgba(0,0,0,.6), 0 4px 5px rgba(0,0,0,.25), 0 2px 4px -1px rgba(0,0,0,.35);
+}
+#overlay[data-screen="status"] > * { top: -54px; }
+#screen :is([data-name="顶部状态栏"], [data-node-id="144:10709"], [data-node-id="155:11126"]) { z-index: 3; }
+#screen :is([data-name="刀具侧栏"], [data-name="履历侧栏"], [data-name="系统侧栏"], [data-name="程序侧栏"]) { z-index: 2; }
+.fig-slot { position: absolute; }
+.fig-panel { background: var(--panel); border-radius: 4px; }
+.fig-slot[data-name="File Manager"] > .fig-slot[data-name="Frame"] { background: var(--panel); }
+[data-name="刀具侧栏"], [data-name="履历侧栏"], [data-name="系统侧栏"], [data-name="程序侧栏"] { background-color: var(--panel); }
+/* Match the existing selected history item in both themes. */
+#screen[data-screen="history-settings"] [data-name="履历侧栏"] [aria-current="page"] {
+  background-color: var(--page) !important;
+}
+[data-name="底部操作栏"], [data-name="Bottom Toolbar"] { background-color: var(--panel); }
+#screen > :first-child > :is([data-name="底部操作栏"], [data-name="Bottom Toolbar"])::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--divider);
+  content: "";
+  z-index: 1;
+  pointer-events: none;
+}
+#stage:has(> #overlay:is([data-screen="messages"], [data-screen="tool-detail"]))
+  #screen > :first-child > :is([data-name="底部操作栏"], [data-name="Bottom Toolbar"]) {
+  z-index: 4;
+}
+#overlay[data-screen="apps"] {
+  --apps-footer-gap: 16px;
+}
+#overlay[data-screen="apps"] > [role="dialog"] {
+  top: auto;
+  bottom: calc(96px + var(--apps-footer-gap));
+}
+#overlay[data-screen="apps"] [data-placeholder-icon] {
+  background: rgba(255, 255, 255, calc(.4 / .9));
+  mask: var(--app-icon) center / contain no-repeat;
+}
+[data-name^="基础控件/底部导航菜单"] { background-color: transparent; }
+#screen [data-name^="基础控件/底部导航菜单"][aria-current="page"] {
+  background-color: var(--bottom-active) !important;
+}
+[data-name^="基础控件/底部导航菜单"][aria-current="page"]::after {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: 17px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffd702;
+  content: "";
+  pointer-events: none;
+}
+[data-name="图标按钮/描边按钮"] { user-select: none; }
+[data-ui-action], [data-route], button, select, input[type="checkbox"] { cursor: pointer; }
+[data-ui-action]:focus-visible, [data-route]:focus-visible, input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--focus, rgba(255,255,255,.9)); outline-offset: 2px; }
+[data-pressed="true"] { background-color: var(--selected) !important; color: var(--text); }
+.segment { border-radius: var(--segment-radius); }
+.segment[aria-pressed="false"] { background-color: var(--segment-off-bg) !important; }
+.segment[aria-pressed="true"] { background-color: var(--segment-on-bg) !important; }
+.segment[aria-pressed="false"], .segment[aria-pressed="false"] :is(p, span) {
+  color: var(--segment-off-text, var(--text-secondary)) !important;
+}
+.segment[aria-pressed="true"], .segment[aria-pressed="true"] :is(p, span) {
+  color: var(--segment-on-text, var(--text)) !important;
+}
+.notification-segments { display: flex; justify-content: space-between; padding: 5px 4px; }
+.notification-segments > .segment {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 310px;
+  height: 100%;
+}
+.notification-segments > .segment > p { position: static; }
+[data-source-search] { background: transparent; border: 0; width: 100%; outline-offset: -1px; min-width: 55px; font: inherit; color: var(--text); }
+[data-source-search]::placeholder { color: var(--text-placeholder); opacity: 1; }
+/* Use the same theme token as the search placeholder, independent of the
+   opacity embedded in the original exported SVG. */
+[aria-label="清除搜索"] > img { visibility: hidden; }
+[aria-label="清除搜索"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--text-placeholder);
+  -webkit-mask: url("./assets/search-clear-mask.svg") center / contain no-repeat;
+  mask: url("./assets/search-clear-mask.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+:is([data-name="搜索"], [data-name="Search"], [data-name="搜索框"]):has([aria-label="清除搜索"])
+  [data-source-search]::-webkit-search-cancel-button { display: none; }
+
+[data-name="Previous Page"] > img { opacity: calc(.26 / .9); }
+.fx-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 20px; line-height: 28px; }
+.fx-table th,.fx-table td { height: 64px; text-align: left; padding: 0 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-table td { font-weight: 400; }
+.fx-table th { background: var(--control); }
+.fx-table th, [data-table-head] p {
+  color: var(--text-secondary);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+/* Figma 加工履历 uses the same alternating fills in native and exported tables. */
+.fx-table tbody > tr, [data-striped-row] {
+  --table-row-fill: var(--table-row-base);
+  background-color: var(--table-row-fill);
+}
+.fx-table tbody > tr:where(:nth-child(even of tr:not([hidden]))),
+[data-striped-row]:where(:nth-child(even of [data-striped-row]:not([hidden]))) {
+  --table-row-fill: var(--table-row-alternate);
+}
+[data-striped-cell] { background-color: var(--table-row-fill); }
+.life-group .life-row { position: relative; }
+.life-group .life-row + .life-row { margin-top: 1px; }
+.life-group .life-row::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--control);
+  content: "";
+  pointer-events: none;
+}
+.fx-table button { border: 0; border-radius: 4px; padding: 6px 12px; margin-right: 3px; background: #5e5e5e; color: var(--text); }
+.fx-table .table-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 5px 16px;
+  margin: 0;
+  vertical-align: middle;
+}
+.table-action img { flex-shrink: 0; }
+.fx-table button[aria-pressed="true"], .fx-table tr.is-selected { background: var(--selected); }
+.fx-table .segment[aria-pressed="true"] { color: var(--text); }
+.fx-table .segment[aria-pressed="false"] { color: var(--text-secondary); }
+.table-slot { background: #5e5e5e; border-radius: 2px; padding: 3px 6px; font-size: 16px; }
+.table-slot:first-child { font-variant-numeric: tabular-nums; }
+#feedback { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #181818; border: 1px solid #5e5e5e; border-radius: 4px; padding: 10px 16px; color: var(--text); font-size: 15px; }
+[hidden] { display: none !important; }
+
+@font-face {
+  font-family: "FX Roboto Condensed";
+  src: url("assets/roboto-condensed-medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FX Roboto";
+  src: url("assets/roboto-medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+[class*="Roboto:Condensed_Medium"] { font-family: "FX Roboto Condensed", "Avenir Next Condensed", sans-serif; font-synthesis: none; }
+[class*="Roboto:Medium"] { font-family: "FX Roboto", Arial, sans-serif; font-synthesis: none; }
+[class*="PingFang_SC:"] { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+[class*="PingFang_SC:Regular"] { font-weight: 400; }
+[class*="PingFang_SC:Medium"] { font-weight: 500; }
+[class*="PingFang_SC:Semibold"] { font-weight: 600; }
+[data-name="Machine name panel"] > p, [data-name="Axis values"] p { white-space: nowrap; }
+.fx-table--history th:nth-child(2), .fx-table--history td:nth-child(2) { padding-right: 0; }
+.fx-table--history td:nth-child(2) { font-size: 19px; }
+
+#screen[data-screen="history-settings"] [data-name="Settings Content"] {
+  max-height: calc(838px + var(--stage-extra-height, 0px));
+  overflow-y: auto;
+}
+.downtime-input {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 24px;
+}
+.downtime-input::-webkit-calendar-picker-indicator { display: none; }
+.downtime-field [data-name$=" Time"] { cursor: pointer; }
+.downtime-field[data-name="输入框"] > *, .downtime-field[data-name="输入框"] > * > * { width: 100%; }
+
+[data-tool-settings-options] {
+  bottom: 0;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.tool-header-preview-row { right: 16px; }
+.tool-header-preview {
+  min-width: 0;
+  flex-shrink: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#local-preview-help {
+  width: min(36rem, calc(100% - 32px));
+  margin: 12vh auto 0;
+  padding: 24px;
+  border-radius: 4px;
+  background: var(--panel);
+  line-height: 1.6;
+}
+#local-preview-help h1 { margin-bottom: 12px; font-size: 22px; font-weight: 600; }
+#local-preview-help ul { margin: 12px 0; padding-left: 24px; list-style: disc; }
+
+.status-library-icon {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+}
+/* The library SVGs use 90% white. Match the existing dimmed states. */
+[data-status-icon="inactive"] { opacity: calc(.4 / .9); }
+[data-status-icon="disabled"] { opacity: calc(.26 / .9); }
+.status-library-icon:is([data-status-icon="door-alert"], [data-status-icon="curtain-alert"]) {
+  background: #ff4530;
+  mask: var(--status-icon-mask) center / contain no-repeat;
+}
+.status-library-icon[data-status-icon="door-alert"] { --status-icon-mask: url("assets/status-safety-door.svg"); }
+.status-library-icon[data-status-icon="curtain-alert"] { --status-icon-mask: url("assets/status-light-curtain.svg"); }
+
+@media all {
+  :is([data-name="icon-user"], [data-name="icon_wifi网络"], [data-name="icon-remind"],
+    [data-name="icon_累计运行"], [data-name="icon_循环启动"], [data-name="icon_循环连续"]) > .status-library-icon {
+    scale: calc(4 / 3);
+  }
+}
+
+
+.status-cycle-symbol { display: none; }
+[data-status-detail-items] [data-name="col"] { gap: 0; }
+[data-status-detail-items] [data-name="col"] > :first-child {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  overflow: visible;
+}
+[data-status-detail-items] [data-name="col"] > :first-child > [data-name="vector"] { display: contents; }
+[data-status-detail-items] p { white-space: nowrap; }
+
+@media all {
+  #overlay[data-screen="status"] [data-status-detail-items] .status-library-icon {
+    scale: calc(4 / 3);
+  }
+}
+
+/* Keep the desktop control geometry and use the extra canvas height for content. */
+#screen .mobile-footer.fig-slot {
+  top: auto !important;
+  bottom: 0;
+}
+#screen .mobile-sidebar {
+  height: calc(920px + var(--stage-extra-height, 0px)) !important;
+}
+#screen .mobile-sidebar.fig-slot > :first-child {
+  height: 100%;
+}
+#screen:is([data-screen="program"], [data-screen="transfer"]) .mobile-content > :is([data-name="File Manager"], [data-name="Program Editor"]) {
+  bottom: 102px;
+  height: auto;
+}
+#screen[data-screen="program"] [data-node-id="199:62293"] {
+  bottom: 0;
+  height: auto;
+}
+#screen[data-screen="home"] .mobile-content > [data-name="Dashboard content"] {
+  height: calc(920px + var(--stage-extra-height, 0px));
+}
+#screen:is([data-screen="operations"], [data-screen="magazine"]) .mobile-content > .fig-panel {
+  height: calc(836px + var(--stage-extra-height, 0px)) !important;
+}
+/* Keep the original offsets, but size nested panels and lists against
+   the live bottom edge instead of leaving them at their export height. */
+#screen .mobile-content > [data-name="File Manager"] {
+  bottom: 102px;
+  height: auto !important;
+}
+#screen:is([data-screen="history"], [data-screen="life"], [data-screen="tools"])
+  .mobile-content > [data-name="File Manager"] > .fig-panel {
+  bottom: 0;
+  height: auto !important;
+}
+#screen:is([data-screen="history"], [data-screen="gantt"])
+  .mobile-content [data-name="列表"] {
+  bottom: 133px;
+  height: auto !important;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#screen[data-screen="history"] .mobile-content .fig-slot[data-name="分页"] {
+  top: auto !important;
+  bottom: 16px;
+}
+#screen:is([data-screen="tools"], [data-screen="life"], [data-screen="operations"], [data-screen="magazine"])
+  .mobile-content .fig-slot[data-name="列表"] {
+  bottom: var(--fx-list-bottom, 38px);
+  height: auto !important;
+}
+#screen:is([data-screen="operations"], [data-screen="magazine"]) {
+  --fx-list-bottom: 36px;
+}
+#screen:is([data-screen="program"], [data-screen="transfer"]) .mobile-content [data-name="文件列表"] {
+  height: min(calc(320px + var(--stage-extra-height, 0px)), calc(100% - 200px));
+}
+#screen[data-screen="device"] [data-node-id="199:62863"] {
+  height: calc(838px + var(--stage-extra-height, 0px));
+}
+#screen[data-screen="tool-editor"] .mobile-content .fig-slot[data-name="Tool Content"],
+#screen[data-screen="tool-editor"] .mobile-content .fig-slot[data-name="Tool Content"] > .fig-slot,
+#screen[data-screen="tool-editor"] .mobile-content .fig-slot[data-name="Tool Content"] > .mobile-scroll-region > .fig-slot {
+  bottom: 0;
+  height: auto !important;
+}
+#screen[data-screen="tool-library"] :is([data-tool-pocket-panel], [data-tool-pocket-details][data-pocket-chosen]),
+#screen[data-screen="tool-editor"] [data-node-id="199:63827"] {
+  height: calc(736px + var(--stage-extra-height, 0px));
+}
+#screen[data-screen="tool-editor"] [data-node-id="199:63827"] {
+  overflow-y: auto;
+}
+#screen[data-screen="tool-editor"] [data-node-id="199:63835"] {
+  height: 100%;
+}
+#screen[data-screen="tool-editor"] [data-node-id="199:63835"] img {
+  object-fit: contain;
+}
+#screen[data-screen="tool-settings"] [data-node-id="199:64557"] {
+  height: calc(712px + var(--stage-extra-height, 0px));
+}
+#screen[data-screen="tool-settings-more"] [data-node-id="199:64884"] {
+  height: calc(836px + var(--stage-extra-height, 0px));
+  overflow-y: auto;
+}
+#overlay[data-screen="messages"] > [role="dialog"] {
+  bottom: 96px;
+  height: auto;
+}
+
+/* iPad home dashboard, Figma 648:19913. */
+#screen[data-screen="home"] [data-name="Axis coordinates panel"] {
+  overflow-y: auto;
+}
+#screen[data-screen="home"] [data-name="Axis coordinates content"] {
+  position: relative;
+  height: 100%;
+  min-height: 1162px;
+}
+#screen[data-screen="home"] [data-name="Axis coordinates content"] > div {
+  flex: 1 0 0;
+  min-height: 0;
+}
+#screen[data-screen="home"] [data-name="Axis coordinates content"] > div > div {
+  height: 100%;
+}
+#screen[data-screen="home"] [data-name="Axis values"] { gap: 20px; }
+
+#screen[data-screen="home"] [data-name="图例"] { top: auto; bottom: 16.33px; }
+#screen[data-screen="home"] [data-node-id="199:61577"] { top: 305px; }
+#screen[data-screen="home"] [data-node-id="199:61582"] { gap: 21px; }
+#screen[data-screen="home"] :is([data-node-id="199:61593"], [data-node-id="199:61594"]) {
+  top: 247.99px;
+}
+#screen[data-screen="home"] [data-node-id="199:61598"] { gap: 26px; }
+
+#screen[data-screen="home"] [data-node-id="199:61637"] { left: 393px; top: 66.67px; }
+#screen[data-screen="home"] [data-node-id="199:61647"] { right: 44px; top: 114.67px; }
+#screen[data-screen="home"] [data-node-id="199:61657"] {
+  left: 16px;
+  right: 16px;
+  top: 152.67px;
+  height: 208px;
+  width: auto;
+}
+
+#screen[data-screen="home"] [data-node-id="199:61662"] {
+  gap: 14px;
+  left: 212px;
+  top: 91.33px;
+  width: 398px;
+}
+#screen[data-screen="home"] [data-node-id="199:61683"] {
+  top: 91.33px;
+  width: 173px;
+  height: 231px;
+}
+#screen[data-screen="home"] [data-node-id="199:61683"] img { object-fit: cover; }
+
+#screen[data-screen="home"] [data-name="Runtime metrics"] { top: calc(50% - 44.83px); }
+#screen[data-screen="home"] [data-name="Daily status log"] { top: auto; bottom: 26px; }
+#screen[data-screen="home"] [data-node-id="199:61722"] { top: calc(50% - 0.83px); }

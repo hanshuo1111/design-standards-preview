@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="464" height="14" viewBox="0 0 464 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="A axis scale">
+<path id="A axis track" d="M0.278413 3H463.62V11H0.278413V3Z" fill="#5E5E5E"/>
+<rect id="A axis range marker" y="3" width="25.3449" height="8" fill="#C5C5C5"/>
+<rect id="A axis range marker_2" x="438.655" y="3" width="25.3449" height="8" fill="#C5C5C5"/>
+<rect id="A axis range marker_3" x="25.3448" y="3" width="55.3832" height="8" fill="#777777"/>
+<rect id="A axis marker" x="382.735" y="3" width="55.3832" height="8" fill="#777777"/>
+<g id="Ellipse 1">
+<ellipse cx="291.493" cy="7" rx="6.57089" ry="7" fill="#A6A6A6"/>
+<mask id="stroke0_0_24" fill="white">
+<path d="M298.064 7C298.064 10.866 295.122 14 291.493 14C287.864 14 284.922 10.866 284.922 7C284.922 3.13401 287.864 0 291.493 0C295.122 0 298.064 3.13401 298.064 7Z"/>
+</mask>
+<ellipse cx="291.493" cy="7" rx="6.57089" ry="7" stroke-width="4" stroke="#EEEEEE" mask="url(#stroke0_0_24)"/>
+</g>
+</g>
+</svg>
