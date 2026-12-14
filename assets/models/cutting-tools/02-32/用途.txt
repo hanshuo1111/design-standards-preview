@@ -1,0 +1,8 @@
+02-32 圆柱周铣刀
+类型　铣刀
+
+加工用途
+以圆柱外周齿铣削宽平面，典型应用为卧式铣削的平面粗、精加工。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

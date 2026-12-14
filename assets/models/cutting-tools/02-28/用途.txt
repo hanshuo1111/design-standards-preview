@@ -1,0 +1,8 @@
+02-28 凹半圆成形铣刀
+类型　铣刀
+
+加工用途
+以凹形刀刃加工凸半圆轮廓，常见于滚边、圆脊或圆弧过渡。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

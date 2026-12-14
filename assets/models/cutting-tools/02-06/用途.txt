@@ -1,0 +1,8 @@
+02-06 桶形铣刀
+类型　铣刀
+
+加工用途
+以大半径侧刃精铣叶片和陡峭自由曲面，适合五轴加工中增大行距。
+
+查阅资料　EMUGE 圆弧段铣刀
+https://info.emuge.com/circle-segment-and-turbine-end-mills-for-machining-complex-parts

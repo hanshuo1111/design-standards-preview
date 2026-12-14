@@ -1,0 +1,8 @@
+03-23 点焊钻
+类型　钻头扩孔及取芯
+
+加工用途
+环切或钻除薄板搭接处的点焊焊核，用于分离连接板件。
+
+查阅资料　botek 深孔钻削
+https://www.botek.de/en/deep-hole-drilling/

@@ -1,0 +1,8 @@
+02-04 锥度球头铣刀
+类型　铣刀
+
+加工用途
+精铣深腔和斜壁附近的三维曲面，锥形刀体在适当条件下兼顾刚性与避让。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

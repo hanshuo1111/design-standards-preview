@@ -1,0 +1,8 @@
+02-00 圆柱形铣刀
+类型　铣刀
+
+加工用途
+以圆柱外周螺旋刃铣削平面、侧壁和台阶。具体可达面取决于装夹、刃长及工件形状。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

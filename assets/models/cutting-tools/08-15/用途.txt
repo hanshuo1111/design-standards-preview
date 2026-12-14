@@ -1,0 +1,8 @@
+08-15 螺纹旋风铣刀环
+类型　螺纹刀具
+
+加工用途
+以环形刀盘围绕工件切削长螺旋轮廓，常用于长螺杆及深牙形外螺纹。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

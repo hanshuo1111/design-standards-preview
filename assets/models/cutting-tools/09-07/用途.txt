@@ -1,0 +1,8 @@
+09-07 斜齿插齿刀
+类型　齿形刀具
+
+加工用途
+配合相应插齿机运动展成斜齿轮，对应目标螺旋方向和螺旋角。
+
+查阅资料　Gleason 切齿刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-cylindrical-gear-manufacturing-solutions

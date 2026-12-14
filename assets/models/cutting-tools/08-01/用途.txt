@@ -1,0 +1,8 @@
+08-01 直槽手用切削丝锥
+类型　螺纹刀具
+
+加工用途
+用扳手在预制底孔内切削内螺纹，适用于单件、维修或低批量工序。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

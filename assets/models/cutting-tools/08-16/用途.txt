@@ -1,0 +1,8 @@
+08-16 自动开合螺纹切头
+类型　螺纹刀具
+
+加工用途
+刀梳闭合切削外螺纹，到达指定长度后开启退离，适用于重复套丝。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

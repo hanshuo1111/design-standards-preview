@@ -1,0 +1,8 @@
+02-38 可调宽三面刃铣刀
+类型　铣刀
+
+加工用途
+通过调整刀体间距铣削指定宽度的直槽或台肩，兼顾槽底和侧壁。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

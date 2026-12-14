@@ -1,0 +1,26 @@
+/* Card shell is shared across the design center. Preserve the chart sample canvas by theme. */
+.chart-workspace .chart-card {
+  background: #383838;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.chart-workspace .chart-card-header,
+.chart-workspace .chart-card-title {
+  color: rgba(255, 255, 255, .9);
+}
+.chart-workspace .chart-card-description,
+.chart-workspace .chart-order {
+  color: rgba(255, 255, 255, .6);
+}
+.chart-workspace .chart-card-content {
+  background: #ffffff;
+}
+:root[data-theme="dark"] .chart-workspace .chart-card-content {
+  background: #2c2c2c;
+}
+
+.app-actions .palette-preview {
+  background-image: conic-gradient(var(--categorical-preview));
+}

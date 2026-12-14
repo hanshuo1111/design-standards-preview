@@ -1,0 +1,8 @@
+01-16 圆体成形车刀
+类型　车刀与切槽切断
+
+加工用途
+以圆形刀体上的成形刃重复车削固定轮廓，常用于批量生产小型回转件。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

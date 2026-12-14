@@ -1,0 +1,8 @@
+12-05 筒形砂轮
+类型　磨削珩磨及研磨工具
+
+加工用途
+利用筒形砂轮的环形端面磨削平面，常与立轴平面磨床配合。
+
+查阅资料　Norton 工业磨具
+https://www.nortonabrasives.com/sites/mac3-acs-norton/files/2024-03/Norton%20Industrial%20Catalogue.pdf

@@ -1,0 +1,8 @@
+08-03 螺旋槽丝锥
+类型　螺纹刀具
+
+加工用途
+在预制孔中攻内螺纹，螺旋槽将切屑向孔口方向引出，常用于盲孔。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

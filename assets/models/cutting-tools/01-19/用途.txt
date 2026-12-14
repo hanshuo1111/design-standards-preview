@@ -1,0 +1,8 @@
+01-19 修光刃精车刀
+类型　车刀与切槽切断
+
+加工用途
+在精车时用修光刃减小进给残留纹，改善轴、套、盘件的外圆或端面粗糙度。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

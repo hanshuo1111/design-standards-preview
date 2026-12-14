@@ -1,0 +1,8 @@
+01-06 宽刃轮廓成形车刀
+类型　车刀与切槽切断
+
+加工用途
+将宽刃固定轮廓切入工件，重复加工圆弧、凹槽等组合截面。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

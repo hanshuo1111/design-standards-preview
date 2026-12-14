@@ -1,0 +1,8 @@
+08-09 开口可调圆板牙
+类型　螺纹刀具
+
+加工用途
+切制外螺纹并在板牙允许的范围内调节切入量，适用于分步套丝和修整。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

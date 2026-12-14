@@ -1,0 +1,8 @@
+02-01 平头立铣刀
+类型　铣刀
+
+加工用途
+铣削平底槽、侧壁、平面和方肩，常用于普通型腔及零件轮廓加工。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

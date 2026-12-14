@@ -1,0 +1,8 @@
+02-31 阶梯组合成形铣刀
+类型　铣刀
+
+加工用途
+用多级刃口加工相邻台阶、槽底与局部轮廓，减少重复换刀。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

@@ -1,0 +1,8 @@
+01-21 窄刃退刀槽车刀
+类型　车刀与切槽切断
+
+加工用途
+在轴肩或螺纹末端车出窄退刀槽，为相邻精加工工序留出退刀和清根空间。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

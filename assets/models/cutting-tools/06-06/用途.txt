@@ -1,0 +1,8 @@
+06-06 长悬伸减振镗刀
+类型　镗刀与孔内刮削
+
+加工用途
+在刀具悬伸较长的条件下镗削深位孔壁，通过减振结构降低振纹。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

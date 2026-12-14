@@ -1,0 +1,8 @@
+02-21 45度可转位面铣刀
+类型　铣刀
+
+加工用途
+粗、精铣大面积平面，常用于铸件、板坯和箱体基准面。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

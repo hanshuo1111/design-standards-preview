@@ -1,0 +1,8 @@
+02-23 圆刀片面铣刀
+类型　铣刀
+
+加工用途
+铣削有断续切削的平面及曲面轮廓，用圆形刃分散切削负荷。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

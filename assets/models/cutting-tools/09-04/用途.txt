@@ -1,0 +1,8 @@
+09-04 链轮滚刀
+类型　齿形刀具
+
+加工用途
+以展成运动加工链轮齿槽，使其符合对应链节节距和滚子轮廓。
+
+查阅资料　Gleason 切齿刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-cylindrical-gear-manufacturing-solutions

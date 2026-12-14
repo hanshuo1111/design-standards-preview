@@ -1,0 +1,8 @@
+02-09 波刃粗铣刀
+类型　铣刀
+
+加工用途
+将宽切屑分割成较短切屑，用于侧壁、槽和型腔的大余量粗铣。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

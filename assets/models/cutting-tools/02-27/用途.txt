@@ -1,0 +1,8 @@
+02-27 双角铣刀
+类型　铣刀
+
+加工用途
+同时加工槽的两侧斜面、V 槽或对称角度轮廓。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

@@ -1,0 +1,8 @@
+08-08 六角板牙
+类型　螺纹刀具
+
+加工用途
+用六角外形的板牙切制或修整相应规格外螺纹，便于与配套扳手夹持。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

@@ -1,0 +1,8 @@
+02-36 反倒角铣刀
+类型　铣刀
+
+加工用途
+从工件背面或孔的远端铣倒角，适合工件翻面不便的位置。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

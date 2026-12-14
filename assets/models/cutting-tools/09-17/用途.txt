@@ -1,0 +1,8 @@
+09-17 直齿锥齿轮铣刀盘
+类型　齿形刀具
+
+加工用途
+用匹配的刀盘切削直齿锥齿轮的齿槽和齿面。
+
+查阅资料　Gleason 锥齿轮刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-bevel-gear-manufacturing-solutions

@@ -1,0 +1,8 @@
+08-10 外螺纹车刀
+类型　螺纹刀具
+
+加工用途
+在车床上沿轴向同步车削外螺纹，用于轴、螺栓和接头外牙。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

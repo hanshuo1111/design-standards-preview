@@ -1,0 +1,8 @@
+02-37 双向倒角铣刀
+类型　铣刀
+
+加工用途
+加工孔口前后、槽边两侧等相对边缘的倒角，具体方式取决于装刀和可达性。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

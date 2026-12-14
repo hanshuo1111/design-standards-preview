@@ -1,0 +1,8 @@
+08-02 直槽机用切削丝锥
+类型　螺纹刀具
+
+加工用途
+在机床上切削内螺纹，直槽刀型适用于与其配套的材料和孔型。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

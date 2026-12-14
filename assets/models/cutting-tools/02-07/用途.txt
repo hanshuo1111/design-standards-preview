@@ -1,0 +1,8 @@
+02-07 透镜形圆弧段铣刀
+类型　铣刀
+
+加工用途
+用大半径端部精铣缓坡或宽曲面，常用于五轴模具精加工。
+
+查阅资料　EMUGE 圆弧段铣刀
+https://info.emuge.com/circle-segment-and-turbine-end-mills-for-machining-complex-parts

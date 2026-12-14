@@ -1,0 +1,8 @@
+09-05 齿端倒角滚刀
+类型　齿形刀具
+
+加工用途
+在齿轮齿端加工倒角，用于改善装配和消除齿端锐边。
+
+查阅资料　Gleason 切齿刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-cylindrical-gear-manufacturing-solutions

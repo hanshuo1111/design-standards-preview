@@ -1,0 +1,8 @@
+01-20 反端面车刀
+类型　车刀与切槽切断
+
+加工用途
+在常规端面车刀难以接近的背侧车削端面，形成背面定位或安装基准。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning
