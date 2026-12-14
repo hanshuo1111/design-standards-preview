@@ -1,0 +1,8 @@
+02-34 长刃错列刀片玉米铣刀
+类型　铣刀
+
+加工用途
+用沿轴向错列的刀片铣削高侧壁或深台阶，适合大切深粗加工。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

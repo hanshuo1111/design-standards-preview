@@ -1,0 +1,8 @@
+09-12 链轮成形铣刀
+类型　齿形刀具
+
+加工用途
+以成形刀刃逐槽铣出链轮齿廓，适用于对应节距的链轮加工。
+
+查阅资料　Gleason 切齿刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-cylindrical-gear-manufacturing-solutions

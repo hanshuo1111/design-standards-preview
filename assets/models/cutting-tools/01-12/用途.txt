@@ -1,0 +1,8 @@
+01-12 端面切槽刀
+类型　车刀与切槽切断
+
+加工用途
+沿轴线切入工件端面，车出法兰、端盖等零件的端面环槽。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

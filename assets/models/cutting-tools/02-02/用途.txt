@@ -1,0 +1,8 @@
+02-02 圆角牛鼻立铣刀
+类型　铣刀
+
+加工用途
+铣削带底角圆弧的型腔、台阶或平面过渡区，降低尖角刀尖的崩刃风险。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

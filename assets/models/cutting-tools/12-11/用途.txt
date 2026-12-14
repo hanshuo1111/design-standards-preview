@@ -1,0 +1,8 @@
+12-11 平面研磨盘
+类型　磨削珩磨及研磨工具
+
+加工用途
+配合磨粒在平面上进行研磨，提高端面、密封面或精密件的平面度和表面质量。
+
+查阅资料　Norton 工业磨具
+https://www.nortonabrasives.com/sites/mac3-acs-norton/files/2024-03/Norton%20Industrial%20Catalogue.pdf

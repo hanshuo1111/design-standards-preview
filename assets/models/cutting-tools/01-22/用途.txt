@@ -1,0 +1,8 @@
+01-22 V形切槽刀
+类型　车刀与切槽切断
+
+加工用途
+车削 V 形截面的环槽，用于定位槽、导向槽和其他指定角度的槽形。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

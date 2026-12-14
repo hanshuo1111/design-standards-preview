@@ -1,0 +1,8 @@
+09-06 盘形插齿刀
+类型　齿形刀具
+
+加工用途
+以往复切削和同步转动展成齿形，适用于内齿、外齿或靠近台肩的位置。
+
+查阅资料　Gleason 切齿刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-cylindrical-gear-manufacturing-solutions

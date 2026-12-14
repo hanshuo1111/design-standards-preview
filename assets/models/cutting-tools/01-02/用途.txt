@@ -1,0 +1,8 @@
+01-02 左偏外圆车刀
+类型　车刀与切槽切断
+
+加工用途
+在车床上按左偏刀的进给方向车削外圆和另一侧轴肩，适合右偏刀难以接近的位置。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

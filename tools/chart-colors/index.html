@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#181818" />
+    
+    <title>可视化图表配色</title>
+    <script type="module" src="./app.js"></script>
+    
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./grayscale-charts.css" />
+  
+<style id="design-center-control-radius">
+:root{--dc-control-radius:3px;--dc-card-radius:4px}
+:is(.card,.module-card,.spec-card,.ov-skill-card,.icon-tile,.logo-card,.mg-card,.model-info-card,.model-preview-card,.chart-card,.cell){border-radius:var(--dc-card-radius)!important}
+:is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],a[download],a.icon-btn,a.btn,a.button,a.guide-link,.ov-skill-card > a,#mgDownload,.mg-card-actions .mg-download,select,textarea,input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="password"],input[type="url"],input[type="tel"],input[type="number"],input[type="date"],input[type="datetime-local"],input[type="time"],input[type="month"],input[type="week"],[role="combobox"]){border-radius:var(--dc-control-radius)!important}
+</style>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

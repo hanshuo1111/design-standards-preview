@@ -1,0 +1,8 @@
+02-05 锥度立铣刀
+类型　铣刀
+
+加工用途
+铣削带指定斜度的侧壁、拔模面或锥形轮廓，常用于模具和锥槽。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

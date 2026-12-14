@@ -1,0 +1,8 @@
+09-13 锥齿轮端面铣齿刀盘
+类型　齿形刀具
+
+加工用途
+通过刀盘上的成组刀条加工配套的锥齿轮齿面，常用于弧齿锥齿轮。
+
+查阅资料　Gleason 锥齿轮刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-bevel-gear-manufacturing-solutions

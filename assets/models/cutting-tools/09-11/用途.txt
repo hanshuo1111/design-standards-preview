@@ -1,0 +1,8 @@
+09-11 盘形模数铣刀
+类型　齿形刀具
+
+加工用途
+用匹配模数和齿数范围的成形刃逐槽铣齿，常用于单件和小批量齿轮。
+
+查阅资料　Gleason 切齿刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-cylindrical-gear-manufacturing-solutions

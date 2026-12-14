@@ -1,0 +1,8 @@
+02-14 单角倒角铣刀
+类型　铣刀
+
+加工用途
+按固定角度铣削周边、孔口或台阶的倒角，也可用于单侧斜面。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

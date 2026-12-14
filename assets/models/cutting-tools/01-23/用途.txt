@@ -1,0 +1,8 @@
+01-23 多台阶成形车刀
+类型　车刀与切槽切断
+
+加工用途
+以复合刃口同步成形相邻台阶，适合轮廓固定的小型轴件批量加工。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

@@ -1,0 +1,8 @@
+01-05 圆刀片仿形车刀
+类型　车刀与切槽切断
+
+加工用途
+沿数控轮廓轨迹车削圆弧和过渡曲面，常用于轴肩圆弧及连续外形。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

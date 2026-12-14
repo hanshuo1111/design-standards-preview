@@ -1,0 +1,8 @@
+02-11 微径立铣刀
+类型　铣刀
+
+加工用途
+在微小零件上铣出细槽、薄壁轮廓或局部型腔，适合微细加工。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

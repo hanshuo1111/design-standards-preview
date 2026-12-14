@@ -1,0 +1,8 @@
+02-40 插铣刀
+类型　铣刀
+
+加工用途
+沿刀轴方向分次切入进行粗加工，常用于深腔或侧向刚性较弱的条件。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

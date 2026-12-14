@@ -1,0 +1,8 @@
+02-17 锯片铣刀
+类型　铣刀
+
+加工用途
+铣削窄缝、窄槽或从薄截面切断工件，适用于需要小切口的场合。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

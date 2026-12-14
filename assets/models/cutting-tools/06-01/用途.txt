@@ -1,0 +1,8 @@
+06-01 双刃粗镗刀
+类型　镗刀与孔内刮削
+
+加工用途
+扩大预制孔并快速去掉较大余量，为后续精镗或铰削准备较均匀的孔壁。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

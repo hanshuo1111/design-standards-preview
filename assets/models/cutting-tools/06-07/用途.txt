@@ -1,0 +1,8 @@
+06-07 缸筒刮削滚压复合刀
+类型　镗刀与孔内刮削
+
+加工用途
+先刮削缸筒内壁至目标尺寸，再滚压整平表层，常用于液压缸筒。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

@@ -1,0 +1,8 @@
+06-05 反镗刀
+类型　镗刀与孔内刮削
+
+加工用途
+从孔的可达一侧伸入，加工孔远端的内径或背向台肩。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

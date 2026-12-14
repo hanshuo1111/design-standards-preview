@@ -1,0 +1,8 @@
+01-17 多齿螺纹梳车刀
+类型　车刀与切槽切断
+
+加工用途
+以多个按牙型排列的切削刃车螺纹，适合与梳齿节距一致的重复加工。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

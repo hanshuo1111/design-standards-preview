@@ -1,0 +1,8 @@
+08-07 圆板牙
+类型　螺纹刀具
+
+加工用途
+在圆杆、螺栓坯或管端切制匹配规格的外螺纹，常用于手工套扣。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

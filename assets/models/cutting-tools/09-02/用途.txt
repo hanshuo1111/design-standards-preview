@@ -1,0 +1,8 @@
+09-02 蜗轮滚刀
+类型　齿形刀具
+
+加工用途
+与目标蜗杆参数匹配后滚切蜗轮齿槽，使齿面适配蜗杆啮合。
+
+查阅资料　Gleason 切齿刀具
+https://www.gleason.com/en/products/machines/bevel/overview/overview/brochures/brochure-cylindrical-gear-manufacturing-solutions

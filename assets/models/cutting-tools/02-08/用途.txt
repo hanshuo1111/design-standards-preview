@@ -1,0 +1,8 @@
+02-08 棒棒糖反扣铣刀
+类型　铣刀
+
+加工用途
+从侧面或下方铣削反扣、球形过渡及遮挡区域，也可进行复杂轮廓去毛刺。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

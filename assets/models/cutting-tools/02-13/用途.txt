@@ -1,0 +1,8 @@
+02-13 外圆角铣刀
+类型　铣刀
+
+加工用途
+在工件外缘或台阶边加工指定外圆角，使相邻表面平滑过渡。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

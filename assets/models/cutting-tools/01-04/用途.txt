@@ -1,0 +1,8 @@
+01-04 台阶车刀
+类型　车刀与切槽切断
+
+加工用途
+车削相邻外径之间的台阶和轴肩，控制台阶长度及肩面位置。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

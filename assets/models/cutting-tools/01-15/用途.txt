@@ -1,0 +1,8 @@
+01-15 薄片式切断刀
+类型　车刀与切槽切断
+
+加工用途
+用窄刃从棒料或管料切下零件，缩小切口宽度及材料损耗。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

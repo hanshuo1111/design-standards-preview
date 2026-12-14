@@ -1,0 +1,8 @@
+06-02 微调单刃精镗头
+类型　镗刀与孔内刮削
+
+加工用途
+通过可微调的单刃精镗头精修孔径，用于尺寸公差较紧的配合孔。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

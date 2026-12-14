@@ -1,0 +1,8 @@
+06-03 大直径桥式镗刀
+类型　镗刀与孔内刮削
+
+加工用途
+利用桥式刀体跨越大直径圆孔，镗削大型箱体、法兰或壳体的孔壁。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

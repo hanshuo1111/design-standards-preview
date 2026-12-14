@@ -1,0 +1,8 @@
+08-13 多牙螺纹铣刀
+类型　螺纹刀具
+
+加工用途
+利用多排螺纹刃沿螺旋轨迹加工与规格匹配的内外螺纹，适合批量加工。
+
+查阅资料　Walter 螺纹刀具手册
+https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf

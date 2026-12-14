@@ -1,0 +1,8 @@
+06-08 同轴多孔镗杆
+类型　镗刀与孔内刮削
+
+加工用途
+在同一条刀杆轴线上依次或同时镗削多个支承孔，用于控制轴线一致性。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

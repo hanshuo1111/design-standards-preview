@@ -1,0 +1,8 @@
+02-39 带导柱圆角铣刀
+类型　铣刀
+
+加工用途
+由导柱定位，在指定边缘加工外圆角或圆弧过渡，适合需要稳定定位的工件。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

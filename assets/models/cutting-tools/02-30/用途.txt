@@ -1,0 +1,8 @@
+02-30 O形密封槽铣刀
+类型　铣刀
+
+加工用途
+加工与密封圈截面匹配的密封槽，可用于座面或指定位置的内槽。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

@@ -1,0 +1,8 @@
+01-09 超精密硬质刀尖车刀
+类型　车刀与切槽切断
+
+加工用途
+在匹配的刀尖材料及工件条件下作小余量精车，用于提高尺寸精度和表面质量。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

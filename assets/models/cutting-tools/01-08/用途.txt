@@ -1,0 +1,8 @@
+01-08 微小孔车刀
+类型　车刀与切槽切断
+
+加工用途
+伸入小直径预制孔精车内孔或小台阶，常见于小轴套和精密接头。
+
+查阅资料　山特维克可乐满 金属切削技术
+https://videos.sandvik.coromant.com/metal-cutting-technology-e-learning

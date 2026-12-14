@@ -1,0 +1,8 @@
+07-09 外轮廓成形拉刀
+类型　拉刀刨刀及插刀
+
+加工用途
+逐齿复现指定外部轮廓，批量加工弧面、定位面和复合截面。
+
+查阅资料　Nidec 拉刀
+https://www.nidec.com/en/nidec-machinetool/corporate/network/factory/nidec-machinetool-india-fa/products/broach/
